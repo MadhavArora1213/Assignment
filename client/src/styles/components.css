@@ -1,0 +1,517 @@
+/* Buttons (C1 outlined chip + solid ink), fields (8-state discipline),
+   status badges, pagination, empty state, skeleton, dialog, toast. */
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: var(--control-height);
+  padding: 0.55rem 1.2rem;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+  background: transparent;
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 500;
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
+  color: var(--color-accent-ink);
+}
+
+.btn--quiet {
+  border-color: var(--color-rule-2);
+  color: var(--color-neutral);
+}
+
+.btn--quiet:hover {
+  background: var(--color-paper-2);
+  border-color: var(--color-rule-2);
+  color: var(--color-ink);
+}
+
+.btn--danger {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.btn--danger:hover {
+  background: var(--color-error);
+  color: var(--color-accent-ink);
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn[disabled]:hover,
+.btn[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.btn--primary[disabled]:hover {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Inline spinner inside a busy button — label swap, not addition */
+.btn[data-busy='true'] {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* ── Spinner ───────────────────────────────────────────────────────── */
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid color-mix(in oklch, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Fields ────────────────────────────────────────────────────────── */
+
+.field {
+  display: grid;
+  gap: var(--space-2xs);
+  text-align: left;
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.field__label small {
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
+.field__control {
+  position: relative;
+  display: grid;
+}
+
+/* Border width constant across every state — no layout shift */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--control-height);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-s);
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+  padding: 0.55rem var(--space-sm);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.select {
+  appearance: none;
+  padding-inline-end: 2.4rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-neutral) 50%),
+    linear-gradient(135deg, var(--color-neutral) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  background-color: var(--color-paper-2);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  border-color: var(--color-ink-2);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 0.85;
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.field[data-invalid='true'] .input,
+.field[data-invalid='true'] .select,
+.field[data-invalid='true'] .textarea {
+  border-color: var(--color-error);
+}
+
+/* Helper / error line — stable height, error replaces helper */
+.field__helper {
+  font-size: var(--text-sm);
+  color: var(--color-neutral);
+  min-height: 1.4em;
+  margin: 0;
+}
+
+.field__helper--error {
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+/* Radio group — self / someone */
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.radio input {
+  accent-color: var(--color-accent-deep);
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+}
+
+.radio label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--control-height);
+  padding: 0 var(--space-2xs);
+  cursor: pointer;
+}
+
+/* Checkbox group (age groups in admin award form) */
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-lg);
+}
+
+.check label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--control-height);
+  cursor: pointer;
+}
+
+.check input {
+  accent-color: var(--color-accent-deep);
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+}
+
+/* ── Status badges — glyph + word, never colour alone ─────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-m);
+  border: var(--rule-hair) solid transparent;
+  white-space: nowrap;
+}
+
+.badge--pending {
+  color: var(--color-pending-ink);
+  background: var(--color-accent-wash);
+  border-color: color-mix(in oklch, var(--color-accent) 40%, transparent);
+}
+
+.badge--accepted {
+  color: var(--color-success);
+  background: var(--color-success-wash);
+  border-color: color-mix(in oklch, var(--color-success) 35%, transparent);
+}
+
+.badge--rejected {
+  color: var(--color-error);
+  background: var(--color-error-wash);
+  border-color: color-mix(in oklch, var(--color-error) 30%, transparent);
+}
+
+.badge--active {
+  color: var(--color-success);
+  background: var(--color-success-wash);
+}
+
+.badge--inactive {
+  color: var(--color-neutral);
+  background: var(--color-paper-3);
+}
+
+/* ── Pagination ───────────────────────────────────────────────────── */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  color: var(--color-neutral);
+}
+
+.pager__pages {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.pager__btn {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 var(--space-2xs);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  background: transparent;
+  border-radius: var(--radius-s);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.pager__btn:hover:not([disabled]) {
+  background: var(--color-paper-2);
+}
+
+.pager__btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pager__btn[aria-current='true'] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+/* ── Empty state ───────────────────────────────────────────────────── */
+
+.empty {
+  text-align: center;
+  padding: var(--space-3xl) var(--space-md);
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: center;
+  border: var(--rule-hair) dashed var(--color-rule-2);
+  border-radius: var(--radius-s);
+}
+
+.empty__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.empty__hint {
+  color: var(--color-neutral);
+  font-size: var(--text-sm);
+  max-width: 40ch;
+}
+
+/* ── Skeleton ──────────────────────────────────────────────────────── */
+
+.skeleton {
+  border-radius: var(--radius-s);
+  background: linear-gradient(90deg, var(--color-paper-2) 25%, var(--color-paper-3) 50%, var(--color-paper-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+  min-height: 1em;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Dialog (native <dialog>) ──────────────────────────────────────── */
+
+dialog.dialog {
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-m);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  padding: 0;
+  width: min(94vw, 40rem);
+  max-height: min(85dvh, 44rem);
+  box-shadow: var(--shadow-whisper);
+}
+
+dialog.dialog::backdrop {
+  background: oklch(23% 0.02 76 / 0.45);
+}
+
+.dialog__inner {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.dialog__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  padding-bottom: var(--space-sm);
+}
+
+.dialog__close {
+  border: 0;
+  background: none;
+  font-size: var(--text-md);
+  color: var(--color-neutral);
+  cursor: pointer;
+  line-height: 1;
+  padding: var(--space-2xs);
+}
+
+.dialog__close:hover {
+  color: var(--color-ink);
+}
+
+/* Definition ledger inside dialogs / detail panels */
+.ledger {
+  display: grid;
+  gap: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: var(--space-md);
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+}
+
+.ledger__key {
+  color: var(--color-neutral);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+}
+
+.ledger__val {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 40rem) {
+  .ledger__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3xs);
+  }
+}
+
+/* ── Toasts — stacked at a viewport corner, never shifting layout ──── */
+
+.toasts {
+  position: fixed;
+  bottom: var(--space-md);
+  inset-inline-end: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  z-index: var(--z-toast);
+  max-width: min(92vw, 26rem);
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-whisper);
+  font-size: var(--text-sm);
+  animation: toast-in var(--dur-short) var(--ease-out);
+}
+
+.toast--error {
+  background: oklch(35% 0.09 25);
+}
+
+.toast--success {
+  background: oklch(32% 0.05 152);
+}
+
+.toast__msg {
+  flex: 1;
+}
+
+.toast__close {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--text-md);
+  line-height: 1;
+  padding: 0;
+  opacity: 0.8;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

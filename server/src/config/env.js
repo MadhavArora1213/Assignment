@@ -11,7 +11,11 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
   MONGODB_URI: z.string().min(1).default('mongodb://127.0.0.1:27017/ocai-awards'),
-  JWT_SECRET: z.string().min(16).default('dev-only-insecure-secret-change-me'),
+  // Blank/absent falls back to a dev-only secret; production refuses to boot on it.
+  JWT_SECRET: z.preprocess(
+    (v) => (v == null || v === '' ? undefined : v),
+    z.string().min(16).default('dev-only-insecure-secret-change-me'),
+  ),
   JWT_EXPIRES_IN: z.string().default('2h'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
 });

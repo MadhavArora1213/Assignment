@@ -1,0 +1,94 @@
+/* ──────────────────────────────────────────────────────────────────────
+   OCAI Awards 2026 · design tokens
+   Hallmark · genre: editorial · macrostructure: Catalogue · theme: Atelier
+   (constructed, warm-gold oklch(62% 0.13 80)) · enrichment: none ·
+   nav: N6 Newspaper masthead · footer: Ft1 Mast-headed · admin: N3 side rail ·
+   motion: default-off (functional state changes only)
+   ────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Paper — warm, tinted toward the gold anchor. Never #fff. */
+  --color-paper: oklch(97.5% 0.008 84);
+  --color-paper-2: oklch(95% 0.011 82);
+  --color-paper-3: oklch(92.5% 0.013 80);
+  --color-ink-paper: oklch(23% 0.024 70); /* dark band surface */
+
+  /* Rules — hairlines, warm */
+  --color-rule: oklch(86% 0.012 82);
+  --color-rule-2: oklch(74% 0.013 80);
+
+  /* Ink — warm near-black, never #000 */
+  --color-ink: oklch(23% 0.02 76);
+  --color-ink-2: oklch(32% 0.022 76);
+
+  /* Secondary text */
+  --color-neutral: oklch(45% 0.024 76);
+  --color-muted: oklch(52% 0.028 74);
+
+  /* Accent — ceremony gold. Highlighter, not a fill: <5% of any viewport. */
+  --color-accent: oklch(62% 0.13 80);
+  --color-accent-deep: oklch(50% 0.115 72);
+  --color-accent-ink: oklch(98.5% 0.008 84); /* text on accent fills */
+  --color-accent-wash: oklch(93% 0.035 84);  /* faint gold wash for chips */
+
+  /* Focus + status (always paired with a glyph + word, never colour alone) */
+  --color-focus: oklch(56% 0.14 72);
+  --color-success: oklch(48% 0.11 152);
+  --color-success-wash: oklch(95% 0.03 152);
+  --color-error: oklch(48% 0.18 25);
+  --color-error-wash: oklch(95.5% 0.02 25);
+  --color-pending-ink: oklch(42% 0.06 70);
+
+  /* Type ---------------------------------------------------------------- */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Consolas', monospace;
+
+  /* 1.25 (major third) scale from a 16px base */
+  --text-xs: 0.64rem;    /* 10.2px — small caps labels */
+  --text-sm: 0.8rem;     /* 12.8px */
+  --text-base: 1rem;     /* 16px   */
+  --text-md: 1.25rem;    /* 20px   */
+  --text-lg: 1.5625rem;  /* 25px   */
+  --text-xl: 1.9531rem;  /* 31px   */
+  --text-2xl: 2.4414rem; /* 39px   */
+  --text-display: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+
+  /* Space — 4pt scale, named by role */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Page geometry */
+  --page-gutter: clamp(1rem, 4vw, 4rem);
+  --measure: 65ch;
+  --control-height: 44px; /* input = button hit target */
+
+  /* Motion — tokenised; editorial genre keeps motion near-still */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 100ms;
+  --dur-short: 180ms;
+
+  /* Depth — one whisper shadow only */
+  --shadow-whisper: 0 1px 2px oklch(20% 0.01 76 / 0.06);
+
+  /* Z — six named levels, no freelancing */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* Rules and radius — hairlines; near-square corners (print language) */
+  --rule-hair: 1px;
+  --radius-s: 2px;
+  --radius-m: 4px;
+}
