@@ -91,7 +91,10 @@ server/tests/
 
 ## Manual verification
 
-Beyond the automated suite, the seed script + Postman collection cover the complete
-evaluation walkthrough: register → login → browse awards → nominate twice → hit the
-limit → admin review → dashboard updates. The collection (`postman/`) wires the login
-token to a collection variable, so the full flow replays with one click.
+Beyond the automated suite, two tools cover the complete evaluation walkthrough:
+
+- **Live smoke script** — `node scripts/smoke.mjs` (API running + database seeded): 24
+  end-to-end checks through register → browse → nominate → business-rule rejections →
+  admin review → dashboard.
+- **Postman collection** (`postman/`) — login tokens are captured into collection
+  variables automatically, so the whole flow replays with one click per request.

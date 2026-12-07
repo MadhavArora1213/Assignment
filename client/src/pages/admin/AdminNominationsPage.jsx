@@ -98,7 +98,7 @@ export default function AdminNominationsPage() {
 
     try {
       await client.patch(`/admin/nominations/${selected._id}/status`, decision);
-      toast.success(`Nomination ${selected.nominationId} marked ${decision.status}.`);
+      // Silent success — the refreshed table and status badge show the outcome.
       closeReview();
       await load();
     } catch (err) {

@@ -199,8 +199,9 @@ Safe to re-run — it clears and re-creates the collections.
 
 ```bash
 cd server
-npm test              # full suite (uses an in-memory MongoDB — no local DB needed)
+npm test              # 34 automated API tests (in-memory MongoDB — no local DB needed)
 npm run test:coverage  # with coverage table
+node scripts/smoke.mjs # optional: 24-check live walkthrough (API running + seeded DB)
 ```
 
 **34 automated API tests** cover: authentication and validation, RBAC (401/403 paths),

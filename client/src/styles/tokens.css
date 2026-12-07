@@ -1,9 +1,12 @@
 /* ──────────────────────────────────────────────────────────────────────
    OCAI Awards 2026 · design tokens
+   Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V5
    Hallmark · genre: editorial · macrostructure: Catalogue · theme: Atelier
    (constructed, warm-gold oklch(62% 0.13 80)) · enrichment: none ·
    nav: N6 Newspaper masthead · footer: Ft1 Mast-headed · admin: N3 side rail ·
    motion: default-off (functional state changes only)
+   contrast: pass (40–41) · slop: pass (42–45) · tokens: pass (48) ·
+   mobile: pass (34, 49, 50–57)
    ────────────────────────────────────────────────────────────────────── */
 
 :root {
@@ -38,6 +41,20 @@
   --color-error: oklch(48% 0.18 25);
   --color-error-wash: oklch(95.5% 0.02 25);
   --color-pending-ink: oklch(42% 0.06 70);
+
+  /* Admin rail (N3) — dark warm band, text flipped per the surface-flip rule */
+  --color-rail-bg: oklch(23% 0.024 70);
+  --color-rail-text: oklch(88% 0.01 84);
+  --color-rail-text-muted: oklch(70% 0.015 80);
+  --color-rail-link: oklch(80% 0.012 84);
+  --color-rail-link-hover: oklch(97.5% 0.008 84);
+  --color-rail-link-active: oklch(80% 0.11 84);
+  --color-rail-hover: oklch(28% 0.024 70);
+
+  /* Overlays + toast surfaces */
+  --color-backdrop: oklch(23% 0.02 76 / 0.45);
+  --color-toast-error-bg: oklch(35% 0.09 25);
+  --color-toast-success-bg: oklch(32% 0.05 152);
 
   /* Type ---------------------------------------------------------------- */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;

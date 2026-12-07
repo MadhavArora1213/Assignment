@@ -80,8 +80,8 @@ export default function AwardsPage() {
             <div>
               <h2 className="inventory-head__title">The 2026 honours.</h2>
               <p className="inventory-head__sub">
-                Six categories, open for nomination. Every entry is reviewed by the programme
-                committee.
+                The award categories, open for nomination. Every entry is reviewed by the
+                programme committee.
               </p>
             </div>
             {!loading && !loadError && (

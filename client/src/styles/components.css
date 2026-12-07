@@ -395,7 +395,7 @@ dialog.dialog {
 }
 
 dialog.dialog::backdrop {
-  background: oklch(23% 0.02 76 / 0.45);
+  background: var(--color-backdrop);
 }
 
 .dialog__inner {
@@ -487,11 +487,11 @@ dialog.dialog::backdrop {
 }
 
 .toast--error {
-  background: oklch(35% 0.09 25);
+  background: var(--color-toast-error-bg);
 }
 
 .toast--success {
-  background: oklch(32% 0.05 152);
+  background: var(--color-toast-success-bg);
 }
 
 .toast__msg {

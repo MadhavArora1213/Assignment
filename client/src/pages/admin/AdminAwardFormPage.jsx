@@ -81,11 +81,10 @@ export default function AdminAwardFormPage({ mode }) {
     try {
       if (isEdit) {
         await client.patch(`/admin/awards/${id}`, form);
-        toast.success('Category updated.');
       } else {
         await client.post('/admin/awards', form);
-        toast.success('Category created.');
       }
+      // Silent success — the category list shows the outcome.
       navigate('/admin/awards', { replace: true });
     } catch (err) {
       if (err.fieldErrors) setFieldErrors(err.fieldErrors);
