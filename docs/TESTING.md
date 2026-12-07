@@ -2,10 +2,10 @@
 
 ## Stack
 
-- **Jest** — test runner and assertions
+- **Vitest** — modern ESM-native test runner (Jest-compatible API, zero-config ESM)
 - **Supertest** — drives the Express app over real HTTP semantics without opening a port
-- **mongodb-memory-server** — spins up a throwaway in-memory MongoDB per run, so tests
-  need no local database and never touch development data
+- **mongodb-memory-server** — spins up a throwaway in-memory MongoDB per test file, so
+  tests need no local database and never touch development data
 
 ## Running
 
@@ -16,23 +16,24 @@ npm run test:watch     # watch mode while developing
 npm run test:coverage  # coverage table
 ```
 
-Tests set `NODE_ENV=test`, which disables rate limiting and request logging so suites
-stay fast and deterministic. Each run starts a fresh in-memory MongoDB and wipes all
-collections between test files.
+Tests run with `NODE_ENV=test`, which disables rate limiting and request logging and
+drops the bcrypt cost (pure-JS bcrypt is slow; nothing in the suite depends on it).
+Every test file runs in its own worker with its own in-memory MongoDB and wipes all
+collections between cases.
 
 ## Structure
 
 ```
 server/tests/
-├── setup/            ← in-memory DB lifecycle (globalSetup + per-file reset)
-├── helpers.js        ← registerLogin() test user factory, request helper
-├── auth.test.js      ← registration, login, validation, RBAC
+├── setup/db.js       ← in-memory MongoDB lifecycle + per-test collection reset
+├── helpers.js        ← registerLogin() user factory, award factory, auth header helper
+├── auth.test.js      ← registration, login, validation, session hydration
 ├── awards.test.js    ← public listing, search, age-group filter, admin create/update
 ├── nominations.test.js← every business rule, happy paths, /me listing
 └── admin.test.js     ← dashboard stats, status transitions, users, RBAC negatives
 ```
 
-## What is covered (40 tests)
+## What is covered (34 tests)
 
 ### Authentication (`auth.test.js`)
 

@@ -51,7 +51,7 @@ Example: `POST /api/nominations` — the most rule-dense endpoint.
 POST /api/nominations
  1. rateLimiter (general)          → 429 if exceeded
  2. cors / helmet                  → headers, origin check
- 3. express.json + mongoSanitize   → body parsed, $-operators stripped
+ 3. express.json + operator sanitizer   → body parsed, $-keys stripped
  4. requireAuth                    → 401 if JWT missing/expired
  5. validate(nominationSchema)     → 422 + fieldErrors if Zod fails
  6. controller → nomination.service.createSubmission()

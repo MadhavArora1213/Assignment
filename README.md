@@ -66,11 +66,11 @@ All sample data is fictional.
 | Routing | React Router | v7 |
 | HTTP client | Axios | 1.x |
 | Backend | Node.js + Express | Node 24 · Express 5 |
-| Database | MongoDB + Mongoose | Mongoose 8.x |
+| Database | MongoDB + Mongoose | Mongoose 9.x |
 | Auth | JWT (HS256) + bcrypt password hashing | jsonwebtoken 9 · bcryptjs 3 |
 | Validation | Zod schemas on every write endpoint | Zod 4 |
-| Security | helmet, cors, express-rate-limit, express-mongo-sanitize | latest |
-| Testing | Jest + Supertest + mongodb-memory-server | latest |
+| Security | helmet, cors, express-rate-limit, operator-key sanitizer | latest |
+| Testing | Vitest + Supertest + mongodb-memory-server | latest |
 
 ---
 
@@ -203,7 +203,7 @@ npm test              # full suite (uses an in-memory MongoDB — no local DB ne
 npm run test:coverage  # with coverage table
 ```
 
-**40 automated API tests** cover: authentication and validation, RBAC (401/403 paths),
+**34 automated API tests** cover: authentication and validation, RBAC (401/403 paths),
 award listing/search/filter, every nomination business rule (duplicate prevention,
 two-category limit, guardian requirement, unique ID generation), admin dashboard
 statistics, nomination status transitions and remarks, award create/update/toggle, and

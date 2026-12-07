@@ -1,6 +1,6 @@
 # Database Design
 
-MongoDB via Mongoose 8. Three collections: `users`, `awards`, `nominations`.
+MongoDB via Mongoose 9. Three collections: `users`, `awards`, `nominations`.
 
 ## Entity relationships
 

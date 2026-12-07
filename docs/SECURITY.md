@@ -9,7 +9,7 @@
 | Privilege escalation | `role` embedded in the signed token, re-verified against the DB on every request — the client cannot forge it |
 | Brute-force login | strict rate limit on `/auth/*` (20 requests / 15 min / IP) |
 | Credential stuffing / enumeration | identical 401 message for unknown email and wrong password |
-| Operator (NoSQL) injection | `express-mongo-sanitize` strips `$` / `.` keys from body, params and queries before they reach Mongoose |
+| Operator (NoSQL) injection | a dedicated sanitizer strips `$` / `.` keys from body, params and queries before they reach Mongoose (Express 5-native replacement for the unmaintained `express-mongo-sanitize`, which crashes on Express 5) |
 | Malformed payloads | Zod schemas on every write endpoint — unknown keys stripped, types coerced, bounds enforced |
 | Cross-site requests | `cors` allow-list (default: the Vite dev origin only) |
 | Header-based attacks | `helmet` — CSP, `X-Content-Type-Options`, frame protection, referrer policy, HSTS in production |

@@ -1,0 +1,12 @@
+services:
+  mongo:
+    image: mongo:8
+    container_name: ocai-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - ocai_mongo_data:/data/db
+
+volumes:
+  ocai_mongo_data:
