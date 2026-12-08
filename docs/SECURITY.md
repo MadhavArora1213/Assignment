@@ -18,14 +18,28 @@
 
 ## Authentication flow
 
-```
-register/login ──► bcrypt.compare / hash ──► sign JWT { sub: userId, role } (HS256)
-                                   │
-client stores token ──► Authorization: Bearer <token> ──► auth middleware
-                                   │         ├─ verify signature + expiry      → 401 UNAUTHENTICATED
-                                   │         ├─ load user, confirm exists      → 401 (deleted account)
-                                   │         └─ attach req.user
-requireAdmin ──► role === 'admin' ? route : 403 FORBIDDEN
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as Browser (SPA)
+    participant S as Server
+    participant D as MongoDB
+
+    B->>S: POST /auth/register or /auth/login
+    S->>D: findOne({ email })
+    S->>S: register: bcrypt hash (cost 12) · login: bcrypt compare
+    S-->>B: { user, token: JWT sub + role (HS256) }
+
+    Note over B: stores token, injects<br/>Authorization: Bearer on every call
+
+    B->>S: request with Bearer token
+    S->>S: verify signature + expiry → 401 UNAUTHENTICATED on failure
+    S->>D: load user by sub → 401 if account was deleted
+    S->>S: attach req.user (role re-read from DB)
+    alt admin route
+        S->>S: role === admin ? continue : 403 FORBIDDEN
+    end
+    S-->>B: response
 ```
 
 ### Password policy

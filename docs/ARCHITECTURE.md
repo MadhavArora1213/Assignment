@@ -2,32 +2,30 @@
 
 ## System overview
 
+```mermaid
+flowchart TB
+    subgraph SPA["Browser — React 19 SPA (Vite dev server / static build)"]
+        direction TB
+        P["Public surface<br />masthead · awards catalogue · auth pages"]
+        C["Customer surface<br />nominate form · my nominations — JWT-protected"]
+        A["Admin surface<br />dashboard · nominations · awards · users<br />JWT + role = admin"]
+    end
+
+    SPA -- "HTTPS · JSON · Bearer JWT<br />(axios client + interceptors)" --> API
+
+    subgraph API["Express 5 REST API — /api"]
+        direction TB
+        R["routes"] --> MW["middleware chain<br />rate limit · cors / helmet · json + sanitize<br />authenticate · zod validation · require role"]
+        MW --> K["controllers"]
+        K --> S["services<br />(business rules)"]
+        S --> M["models (Mongoose 9)"]
+        M --> DB[("MongoDB")]
+    end
+
+    API -. "central errorHandler<br />uniform JSON error envelope" .-> SPA
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                            Browser                                  │
-│  React 19 SPA (Vite dev server / static build)                      │
-│  ├─ Public surface   — masthead, awards catalogue, auth pages        │
-│  ├─ Customer surface — nominate form, my nominations (JWT-protected)  │
-│  └─ Admin surface    — side rail: dashboard, nominations, awards,     │
-│                       users (JWT + role=admin)                       │
-└──────────────────────────────┬──────────────────────────────────────┘
-                               │ HTTPS · JSON · Bearer JWT
-                               │ (axios client + interceptors)
-┌──────────────────────────────▼──────────────────────────────────────┐
-│                     Express 5 REST API (/api)                        │
-│                                                                      │
-│  routes ──► middleware chain ──► controllers ──► services ──► models  │
-│             · rate limit             │            (business    │      │
-│             · cors/helmet            │             rules)      │      │
-│             · json + sanitize        │                        │      │
-│             · authenticate           │                        ▼      │
-│             · zod validation         │                   MongoDB     │
-│             · require role           │                  (Mongoose 8) │
-└──────────────────────────────┬───────┴──────────────────────────────┘
-                               │
-                        central errorHandler
-                   (uniform JSON error envelope)
-```
+
+*Rendered on GitHub; view as source in plain-text editors.*
 
 ## Layered responsibilities
 
@@ -47,22 +45,37 @@
 
 Example: `POST /api/nominations` — the most rule-dense endpoint.
 
-```
-POST /api/nominations
- 1. rateLimiter (general)          → 429 if exceeded
- 2. cors / helmet                  → headers, origin check
- 3. express.json + operator sanitizer   → body parsed, $-keys stripped
- 4. requireAuth                    → 401 if JWT missing/expired
- 5. validate(nominationSchema)     → 422 + fieldErrors if Zod fails
- 6. controller → nomination.service.createSubmission()
-       a. award must exist AND be active          → 404 / 400
-       b. duplicate check (user + award)          → 409 DUPLICATE_NOMINATION
-       c. distinct-category count ≥ 2             → 409 NOMINATION_LIMIT_REACHED
-       d. ageGroup 8–17 → guardian fields checked  → 422 GUARDIAN_REQUIRED
-       e. generate unique nominationId (retry ≤3)  → 500 on absurd collision
-       f. create document (unique index as backstop)
- 7. controller responds 201 { success, data }
- 8. any thrown ApiError → errorHandler → uniform envelope
+```mermaid
+flowchart TD
+    REQ["POST /api/nominations"] --> RL["rate limiter"]
+    RL -- "exceeded" --> R429["429 RATE_LIMITED"]
+    RL -- "ok" --> SEC["cors · helmet · json + operator sanitizer"]
+    SEC --> AUTH{"requireAuth<br />JWT present and valid?"}
+    AUTH -- "missing / expired" --> R401["401 UNAUTHENTICATED"]
+    AUTH -- "valid" --> VAL{"Zod validation<br />nominationSchema"}
+    VAL -- "fails" --> R422["422 VALIDATION_ERROR<br />+ fieldErrors"]
+    VAL -- "passes" --> SVC["nomination.service.createSubmission()"]
+    SVC --> C1{"award exists<br />and is active?"}
+    C1 -- "not found" --> R404["404 AWARD_NOT_FOUND"]
+    C1 -- "inactive" --> R400["400 AWARD_INACTIVE"]
+    C1 -- "ok" --> C2{"same user + award<br />already nominated?"}
+    C2 -- "yes" --> R409A["409 DUPLICATE_NOMINATION"]
+    C2 -- "no" --> C3{"2 distinct categories<br />already used?"}
+    C3 -- "yes" --> R409B["409 NOMINATION_LIMIT_REACHED"]
+    C3 -- "no" --> C4{"ageGroup 8–17 —<br />guardian fields?"}
+    C4 -- "missing" --> R422B["422 GUARDIAN_REQUIRED"]
+    C4 -- "present" --> GEN["generate unique nominationId<br />OCAI-26-XXXXXX · retry ≤ 3"]
+    GEN --> SAVE["create document<br />unique index as backstop"]
+    SAVE --> R201["201 · success envelope"]
+
+    R429 --> EH["central errorHandler —<br />typed JSON error envelope"]
+    R401 --> EH
+    R422 --> EH
+    R404 --> EH
+    R400 --> EH
+    R409A --> EH
+    R409B --> EH
+    R422B --> EH
 ```
 
 Every failure anywhere in the chain funnels to the **central error handler** —

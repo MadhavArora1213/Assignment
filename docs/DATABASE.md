@@ -4,19 +4,47 @@ MongoDB via Mongoose 9. Three collections: `users`, `awards`, `nominations`.
 
 ## Entity relationships
 
-```
-┌──────────┐  1        N  ┌───────────────┐  N        1  ┌──────────┐
-│  users   │──────────────│  nominations  │──────────────│  awards  │
-│          │ submittedBy  │               │   awardId    │          │
-│          │              │               │              │          │
-│ role:    │              │ status:       │              │ ageGroups│
-│ user/admin              │ pending/      │              │ isActive │
-│          │              │ accepted/     │              │          │
-│          │              │ rejected      │              │          │
-└──────────┘              └───────────────┘              └──────────┘
-        │                        │
-        │  reviewedBy (admin) ───┘
-        └─ one user reviews many nominations
+```mermaid
+erDiagram
+    users {
+        objectId _id PK
+        string name "2-80 chars, trimmed"
+        string email UK "lowercased, unique"
+        string password "bcrypt hash - never returned"
+        string role "user | admin, default user"
+    }
+    awards {
+        objectId _id PK
+        string title "required, slugged"
+        string slug UK "stable reference / URL"
+        string description "20-2000 chars"
+        string eligibilityCriteria "required, 10-2000 chars"
+        array ageGroups "non-empty subset of the four groups"
+        boolean isActive "false hides from public listing"
+        objectId createdBy FK "admin who created it"
+    }
+    nominations {
+        objectId _id PK
+        string nominationId UK "OCAI-26-XXXXXX, generated"
+        objectId user FK "submitter"
+        objectId award FK "nominated category"
+        string nominationType "self | someone"
+        string nomineeName "2-100 chars"
+        string ageGroup "8-17 | 18-24 | 25-40 | 41+"
+        string mobile "8-15 digits"
+        string email "nominee contact"
+        string socialUrl "optional http(s)"
+        string bio "20-1500 chars"
+        object guardian "required iff ageGroup 8-17"
+        string status "pending | accepted | rejected"
+        string remarks "required with a decision"
+        objectId reviewedBy FK "admin who decided"
+        date reviewedAt "decision timestamp"
+    }
+
+    users ||--o{ nominations : "submits (max 2 distinct awards)"
+    awards ||--o{ nominations : "receives"
+    users ||--o{ nominations : "reviews (admin)"
 ```
 
 - A **user** submits 0–2 nominations (business rule) and may review many nominations (admin).

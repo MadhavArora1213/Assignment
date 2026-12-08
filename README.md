@@ -8,6 +8,16 @@ categories and viewing registered users.
 Built for the IdiaOne Network internal assessment (MERN Stack Developer, Round 02).
 All sample data is fictional.
 
+```mermaid
+flowchart LR
+    subgraph Client["React 19 SPA"]
+        P["Customer portal<br />browse · nominate · track"]
+        A["Admin console<br />review · awards · users"]
+    end
+    Client -- "REST · JSON · JWT" --> S["Express 5 API<br />Zod validation · RBAC"]
+    S --> D[("MongoDB / Mongoose 9<br />users · awards · nominations")]
+```
+
 ---
 
 ## Contents
