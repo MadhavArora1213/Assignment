@@ -3,6 +3,9 @@
 ## System overview
 
 ```mermaid
+---
+id: 786b18a2-b4b9-4023-bb39-e0275441b694
+---
 flowchart TB
     subgraph SPA["Browser — React 19 SPA (Vite dev server / static build)"]
         direction TB
