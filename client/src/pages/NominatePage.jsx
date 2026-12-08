@@ -162,7 +162,8 @@ export default function NominatePage() {
             <>
               <div className="inventory-head">
                 <div>
-                  <h2 className="inventory-head__title">Nominate for an honour</h2>
+                  <p className="eyebrow">Nomination form</p>
+                  <h1 className="inventory-head__title">Nominate for an honour</h1>
                   <p className="inventory-head__sub">
                     For yourself, or for someone whose work deserves the room's attention.
                   </p>

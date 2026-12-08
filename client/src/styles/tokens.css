@@ -1,75 +1,77 @@
 /* ──────────────────────────────────────────────────────────────────────
    OCAI Awards 2026 · design tokens
-   Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V5
-   Hallmark · genre: editorial · macrostructure: Catalogue · theme: Atelier
-   (constructed, warm-gold oklch(62% 0.13 80)) · enrichment: none ·
-   nav: N6 Newspaper masthead · footer: Ft1 Mast-headed · admin: N3 side rail ·
-   motion: default-off (functional state changes only)
-   contrast: pass (40–41) · slop: pass (42–45) · tokens: pass (48) ·
-   mobile: pass (34, 49, 50–57)
+   Hallmark · redesign · genre: editorial · macrostructure: Poster + Index
+   theme: Acid Riso — warm newsprint paper, warm near-black ink, acid
+   chartreuse (constructed oklch(88% 0.21 122)) and a tomato signal.
+   No blue, no violet: every neutral is warmed to hue 70–91.
+   enrichment: hand-built SVG award seal · nav: N5 floating pill ·
+   footer: Ft5 statement · motion: rise · seal-spin · hard-shadow lift
+   contrast: verified · slop: pass · tokens: locked · mobile: 320–1440
    ────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Paper — warm, tinted toward the gold anchor. Never #fff. */
-  --color-paper: oklch(97.5% 0.008 84);
-  --color-paper-2: oklch(95% 0.011 82);
-  --color-paper-3: oklch(92.5% 0.013 80);
-  --color-ink-paper: oklch(23% 0.024 70); /* dark band surface */
+  /* Surfaces — warm newsprint. Never #fff. */
+  --color-paper: oklch(96.8% 0.014 91);
+  --color-paper-2: oklch(93.6% 0.018 91);
+  --color-paper-3: oklch(89.8% 0.02 91);
+  --color-surface: oklch(98.8% 0.008 91);
+  --color-ink-paper: oklch(14% 0.01 70);
 
-  /* Rules — hairlines, warm */
-  --color-rule: oklch(86% 0.012 82);
-  --color-rule-2: oklch(74% 0.013 80);
+  /* Ink — warm near-black, never #000. */
+  --color-ink: oklch(17.5% 0.012 70);
+  --color-ink-2: oklch(29% 0.012 70);
+  --color-neutral: oklch(42% 0.012 70);
+  --color-muted: oklch(47% 0.012 70);
 
-  /* Ink — warm near-black, never #000 */
-  --color-ink: oklch(23% 0.02 76);
-  --color-ink-2: oklch(32% 0.022 76);
+  /* Rules — hairlines */
+  --color-rule: oklch(87% 0.01 90);
+  --color-rule-2: oklch(77% 0.012 90);
+  /* Control outlines — 3.38:1 against the surface, so fields read as fields. */
+  --color-control-border: oklch(63% 0.012 80);
 
-  /* Secondary text */
-  --color-neutral: oklch(45% 0.024 76);
-  --color-muted: oklch(52% 0.028 74);
+  /* Accent — acid chartreuse. Interface moments only, under 12% of view. */
+  --color-accent: oklch(88% 0.21 122);
+  --color-accent-deep: oklch(48% 0.15 126); /* 5.68:1 on paper — text-safe */
+  --color-accent-ink: oklch(17.5% 0.012 70); /* ink on lime — 13.76:1 */
+  --color-accent-wash: oklch(94% 0.055 122);
+  --color-accent-soft: oklch(85% 0.12 122);
+  --color-accent-bright: oklch(92% 0.23 122);
 
-  /* Accent — ceremony gold. Highlighter, not a fill: <5% of any viewport. */
-  --color-accent: oklch(62% 0.13 80);
-  --color-accent-deep: oklch(50% 0.115 72);
-  --color-accent-ink: oklch(98.5% 0.008 84); /* text on accent fills */
-  --color-accent-wash: oklch(93% 0.035 84);  /* faint gold wash for chips */
+  /* Signal — tomato. Decorative offsets, stamps, tiny marks. */
+  --color-signal: oklch(58% 0.21 32);
 
   /* Focus + status (always paired with a glyph + word, never colour alone) */
-  --color-focus: oklch(56% 0.14 72);
-  --color-success: oklch(48% 0.11 152);
-  --color-success-wash: oklch(95% 0.03 152);
-  --color-error: oklch(48% 0.18 25);
-  --color-error-wash: oklch(95.5% 0.02 25);
-  --color-pending-ink: oklch(42% 0.06 70);
+  --color-focus: oklch(48% 0.15 126);
+  --color-success: oklch(44% 0.12 152);
+  --color-success-wash: oklch(95.5% 0.035 152);
+  --color-error: oklch(45% 0.19 27);
+  --color-error-wash: oklch(96% 0.028 27);
+  --color-pending: oklch(44% 0.11 75);
+  --color-pending-wash: oklch(94.5% 0.045 85);
 
-  /* Admin rail (N3) — dark warm band, text flipped per the surface-flip rule */
-  --color-rail-bg: oklch(23% 0.024 70);
-  --color-rail-text: oklch(88% 0.01 84);
-  --color-rail-text-muted: oklch(70% 0.015 80);
-  --color-rail-link: oklch(80% 0.012 84);
-  --color-rail-link-hover: oklch(97.5% 0.008 84);
-  --color-rail-link-active: oklch(80% 0.11 84);
-  --color-rail-hover: oklch(28% 0.024 70);
+  /* Text on ink */
+  --color-on-ink: oklch(95% 0.012 91);
+  --color-on-ink-muted: oklch(74% 0.015 90);
 
   /* Overlays + toast surfaces */
-  --color-backdrop: oklch(23% 0.02 76 / 0.45);
-  --color-toast-error-bg: oklch(35% 0.09 25);
-  --color-toast-success-bg: oklch(32% 0.05 152);
+  --color-backdrop: oklch(17.5% 0.012 70 / 0.6);
+  --color-toast-surface: var(--color-surface);
+  --color-scrim: oklch(17.5% 0.012 70 / 0.14);
 
   /* Type ---------------------------------------------------------------- */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'Consolas', monospace;
 
-  /* 1.25 (major third) scale from a 16px base */
-  --text-xs: 0.64rem;    /* 10.2px — small caps labels */
-  --text-sm: 0.8rem;     /* 12.8px */
-  --text-base: 1rem;     /* 16px   */
-  --text-md: 1.25rem;    /* 20px   */
-  --text-lg: 1.5625rem;  /* 25px   */
-  --text-xl: 1.9531rem;  /* 31px   */
-  --text-2xl: 2.4414rem; /* 39px   */
-  --text-display: clamp(2.25rem, 4vw + 1rem, 3.75rem);
+  --text-xs: 0.6875rem; /* 11px — mono labels */
+  --text-sm: 0.8125rem; /* 13px */
+  --text-base: 1rem;
+  --text-md: 1.1875rem;
+  --text-lg: 1.5rem;
+  --text-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-2xl: clamp(2.4rem, 1.6rem + 3vw, 4rem);
+  --text-display: clamp(3.25rem, 2rem + 5vw, 6rem);
+  --text-hero: clamp(3.5rem, 1.8rem + 7vw, 8.5rem);
 
   /* Space — 4pt scale, named by role */
   --space-3xs: 0.125rem;
@@ -78,34 +80,49 @@
   --space-sm: 0.75rem;
   --space-md: 1rem;
   --space-lg: 1.5rem;
-  --space-xl: 2.5rem;
-  --space-2xl: 4rem;
-  --space-3xl: 6rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5rem;
+  --space-4xl: 7rem;
 
   /* Page geometry */
-  --page-gutter: clamp(1rem, 4vw, 4rem);
-  --measure: 65ch;
-  --control-height: 44px; /* input = button hit target */
+  --page-gutter: clamp(1.25rem, 4vw, 3rem);
+  --shell-max: 80rem;
+  --nav-height: 5.25rem;
+  --measure: 62ch;
+  --control-height: 48px;
 
-  /* Motion — tokenised; editorial genre keeps motion near-still */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  /* Radii */
+  --radius-xs: 0.35rem;
+  --radius-s: 0.625rem;
+  --radius-m: 0.875rem;
+  --radius-l: 1.4rem;
+  --radius-xl: 1.9rem;
+  --radius-pill: 999px;
+
+  /* Hairline */
+  --rule-hair: 1px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 100ms;
-  --dur-short: 180ms;
+  --dur-micro: 160ms;
+  --dur-short: 280ms;
+  --dur-long: 700ms;
 
-  /* Depth — one whisper shadow only */
-  --shadow-whisper: 0 1px 2px oklch(20% 0.01 76 / 0.06);
+  /* Depth — warm, plus one hard riso offset for the seal. */
+  --shadow-xs: 0 1px 2px oklch(17.5% 0.012 70 / 0.06);
+  --shadow-sm: 0 2px 8px oklch(17.5% 0.012 70 / 0.06),
+    0 14px 32px -18px oklch(17.5% 0.012 70 / 0.18);
+  --shadow-md: 0 4px 14px oklch(17.5% 0.012 70 / 0.07),
+    0 28px 64px -32px oklch(17.5% 0.012 70 / 0.24);
+  --shadow-lg: 0 32px 96px -40px oklch(17.5% 0.012 70 / 0.34);
+  --shadow-accent: 12px 12px 0 var(--color-signal);
 
-  /* Z — six named levels, no freelancing */
+  /* Z — six named levels */
   --z-base: 1;
   --z-raised: 10;
   --z-sticky: 200;
   --z-modal: 400;
   --z-toast: 500;
-
-  /* Rules and radius — hairlines; near-square corners (print language) */
-  --rule-hair: 1px;
-  --radius-s: 2px;
-  --radius-m: 4px;
 }

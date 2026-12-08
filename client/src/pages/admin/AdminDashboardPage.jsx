@@ -45,9 +45,9 @@ export default function AdminDashboardPage() {
   return (
     <section aria-labelledby="dashboard-title">
       <div className="admin-head">
-        <h2 id="dashboard-title" className="admin-head__title">
+        <h1 id="dashboard-title" className="admin-head__title">
           The programme at a glance
-        </h2>
+        </h1>
         <div className="admin-head__actions">
           <Link className="btn" to="/admin/nominations?status=pending">
             Review pending →
@@ -77,6 +77,53 @@ export default function AdminDashboardPage() {
           <span className="stat__label">Rejected</span>
         </div>
       </div>
+
+      <section className="admin-links" aria-labelledby="admin-links-title">
+        <h2 id="admin-links-title" className="admin-links__title">
+          Continue
+        </h2>
+
+        <Link className="admin-link" to="/admin/nominations?status=pending">
+          <span className="admin-link__index tnum">01</span>
+          <span className="admin-link__main">
+            <span className="admin-link__title">Review the queue</span>
+            <span className="admin-link__meta">
+              {stats.pendingNominations} nomination
+              {stats.pendingNominations === 1 ? '' : 's'} waiting for a decision
+            </span>
+          </span>
+          <span className="admin-link__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+
+        <Link className="admin-link" to="/admin/awards">
+          <span className="admin-link__index tnum">02</span>
+          <span className="admin-link__main">
+            <span className="admin-link__title">Tend the catalogue</span>
+            <span className="admin-link__meta">
+              Age groups, eligibility, and public visibility
+            </span>
+          </span>
+          <span className="admin-link__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+
+        <Link className="admin-link" to="/admin/users">
+          <span className="admin-link__index tnum">03</span>
+          <span className="admin-link__main">
+            <span className="admin-link__title">Read the register</span>
+            <span className="admin-link__meta">
+              {stats.totalUsers} registered account
+              {stats.totalUsers === 1 ? '' : 's'}
+            </span>
+          </span>
+          <span className="admin-link__arrow" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+      </section>
     </section>
   );
 }

@@ -46,7 +46,8 @@ export default function MyNominationsPage() {
         <div className="shell">
           <div className="inventory-head">
             <div>
-              <h2 className="inventory-head__title">My nominations</h2>
+              <p className="eyebrow">Your account</p>
+              <h1 className="inventory-head__title">My nominations</h1>
               <p className="inventory-head__sub">
                 Every submission, with its Nomination ID and where it stands with the committee.
               </p>

@@ -111,9 +111,9 @@ export default function AdminNominationsPage() {
   return (
     <section aria-labelledby="nominations-title">
       <div className="admin-head">
-        <h2 id="nominations-title" className="admin-head__title">
+        <h1 id="nominations-title" className="admin-head__title">
           Nominations
-        </h2>
+        </h1>
       </div>
 
       <div className="toolbar">
@@ -203,12 +203,17 @@ export default function AdminNominationsPage() {
 
       <Pagination page={meta.page} pages={meta.pages} onChange={(next) => setParam('page', next === 1 ? '' : String(next))} />
 
-      <dialog ref={dialogRef} className="dialog" onClick={(event) => event.target === dialogRef.current && closeReview()}>
+      <dialog
+        ref={dialogRef}
+        className="dialog"
+        aria-labelledby="review-dialog-title"
+        onClick={(event) => event.target === dialogRef.current && closeReview()}
+      >
         {selected && (
           <form className="dialog__inner" onSubmit={submitDecision} method="dialog">
             <div className="dialog__head">
               <div>
-                <h3 style={{ fontSize: 'var(--text-md)' }}>
+                <h3 id="review-dialog-title" style={{ fontSize: 'var(--text-md)' }}>
                   {selected.award?.title ?? 'Nomination'}
                 </h3>
                 <p className="mono tnum" style={{ margin: 0, color: 'var(--color-accent-deep)' }}>

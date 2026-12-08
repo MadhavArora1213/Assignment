@@ -105,9 +105,9 @@ export default function AdminAwardFormPage({ mode }) {
   return (
     <section aria-labelledby="award-form-title">
       <div className="admin-head">
-        <h2 id="award-form-title" className="admin-head__title">
+        <h1 id="award-form-title" className="admin-head__title">
           {isEdit ? 'Edit category' : 'Create a category'}
-        </h2>
+        </h1>
         <div className="admin-head__actions">
           <Link to="/admin/awards" className="btn btn--quiet">
             ← Back to categories

@@ -71,9 +71,9 @@ export default function AdminUsersPage() {
   return (
     <section aria-labelledby="users-title">
       <div className="admin-head">
-        <h2 id="users-title" className="admin-head__title">
+        <h1 id="users-title" className="admin-head__title">
           Registered users
-        </h2>
+        </h1>
       </div>
 
       <div className="toolbar">
@@ -127,7 +127,7 @@ export default function AdminUsersPage() {
                   <td className="table__title-cell">{user.name}</td>
                   <td>{user.email}</td>
                   <td>
-                    <span className={`badge ${user.role === 'admin' ? 'badge--pending' : 'badge--inactive'}`}>
+                    <span className={`badge ${user.role === 'admin' ? 'badge--role' : 'badge--inactive'}`}>
                       {user.role}
                     </span>
                   </td>

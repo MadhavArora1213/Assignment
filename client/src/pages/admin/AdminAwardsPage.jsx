@@ -65,9 +65,9 @@ export default function AdminAwardsPage() {
   return (
     <section aria-labelledby="awards-title">
       <div className="admin-head">
-        <h2 id="awards-title" className="admin-head__title">
+        <h1 id="awards-title" className="admin-head__title">
           Award categories
-        </h2>
+        </h1>
         <div className="admin-head__actions">
           <Link to="/admin/awards/new" className="btn btn--primary">
             Create category
