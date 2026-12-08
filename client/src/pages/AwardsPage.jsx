@@ -1,56 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import client from '../api/client.js';
-import Masthead from '../components/Masthead.jsx';
+import Hero from '../components/Hero.jsx';
 import Footer from '../components/Footer.jsx';
 import EmptyState from '../components/EmptyState.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 
 const AGE_GROUPS = ['8-17', '18-24', '25-40', '41+'];
-const VALUES = ['Craft', 'Community', 'Courage', 'Curiosity', 'Culture', 'Care'];
-
-/** Hand-built rotating award seal — the hero's one ornament. */
-function AwardSeal() {
-  return (
-    <div className="seal" aria-hidden="true">
-      <svg className="seal__svg" viewBox="0 0 220 220" fill="none">
-        <defs>
-          <path
-            id="seal-ring"
-            d="M110,110 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
-          />
-        </defs>
-        <g className="seal__spin">
-          <text className="seal__text">
-            <textPath href="#seal-ring" startOffset="0%">
-              OCAI Awards 2026 ·
-            </textPath>
-            <textPath href="#seal-ring" startOffset="50%">
-              Nominations open ·
-            </textPath>
-          </text>
-        </g>
-        <circle
-          cx="110"
-          cy="110"
-          r="54"
-          stroke="currentColor"
-          strokeOpacity="0.22"
-          strokeWidth="1"
-        />
-        <path
-          className="seal__star"
-          d="M110 66c2.4 18.6 11.4 27.6 30 30-18.6 2.4-27.6 11.4-30 30-2.4-18.6-11.4-27.6-30-30 18.6-2.4 27.6-11.4 30-30Z"
-        />
-        <path
-          className="seal__star"
-          d="M110 143c1.2 9.4 5.7 13.9 15 15-9.3 1.2-13.8 5.7-15 15-1.2-9.3-5.7-13.8-15-15 9.3-1.1 13.8-5.6 15-15Z"
-          opacity="0.6"
-        />
-      </svg>
-    </div>
-  );
-}
 
 /** The public catalogue — award categories straight from the database. */
 export default function AwardsPage() {
@@ -121,90 +77,8 @@ export default function AwardsPage() {
 
   return (
     <div className="page">
-      <Masthead />
+      <Hero />
       <main className="page-body">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__ticker" aria-hidden="true">
-            {[0, 1].map((copy) => (
-              <p className="hero__ticker-track" key={copy}>
-                {Array.from({ length: 2 }).flatMap((_, rep) =>
-                  [
-                    'Nominations open',
-                    'The 2026 honours',
-                    ...VALUES.map((word) => word.toUpperCase()),
-                  ].map((item, i) => (
-                    <span key={`${rep}-${i}`}>
-                      {item} <i>✳</i>
-                    </span>
-                  ))
-                )}
-              </p>
-            ))}
-          </div>
-
-          <div className="shell hero__inner">
-            <div className="hero__copy">
-              <p className="eyebrow">
-                <span className="eyebrow__dot" aria-hidden="true" />
-                2026 edition · nominations open
-              </p>
-
-              <h1 id="hero-title" className="hero__title">
-                The 2026
-                <br />
-                <span className="hero__title-accent">honours.</span>
-              </h1>
-
-              <div className="hero__support">
-                <p>
-                  A programme for the people building, teaching, and changing the culture
-                  around them. Browse the categories, then put a name forward for the room.
-                </p>
-                <div className="hero__actions">
-                  <a className="btn btn--primary" href="#categories">
-                    Explore categories <span aria-hidden="true">↓</span>
-                  </a>
-                  <Link className="btn btn--quiet" to={nominateHref}>
-                    Nominate someone <span aria-hidden="true">↗</span>
-                  </Link>
-                </div>
-              </div>
-
-              <ul className="hero__facts" aria-label="Programme facts">
-                <li>
-                  <span className="hero__fact-value tnum">04</span>
-                  <span className="hero__fact-label">Age groups</span>
-                </li>
-                <li>
-                  <span className="hero__fact-value tnum">02</span>
-                  <span className="hero__fact-label">Nominations per account</span>
-                </li>
-                <li>
-                  <span className="hero__fact-value tnum">2026</span>
-                  <span className="hero__fact-label">Edition</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="hero__aside">
-              <AwardSeal />
-              <p className="hero__aside-note">
-                Every entry is read by the programme committee.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <div className="values-band" aria-hidden="true">
-          <div className="shell values-band__inner">
-            {VALUES.map((word) => (
-              <span key={word}>
-                {word}
-                <i aria-hidden="true">✳</i>
-              </span>
-            ))}
-          </div>
-        </div>
 
         <section className="catalogue shell" id="categories" aria-labelledby="catalogue-title">
           <div className="catalogue-head">

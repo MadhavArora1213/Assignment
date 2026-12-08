@@ -12,6 +12,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* anchors clear the floating nav */
+  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
 }
 
 html,
@@ -21,11 +23,20 @@ body {
 
 body {
   margin: 0;
-  background: var(--color-paper);
+  /* vivid sky — the hero's exact palette: electric blue #0A84FF
+     center-left, lilac mid, candy pink #E58BE8 corners. */
+  background:
+    radial-gradient(120% 90% at 14% 40%, #2f90ff 0%, #0a84ff 32%, rgba(10, 132, 255, 0.6) 55%, transparent 80%),
+    radial-gradient(95% 75% at 88% 10%, #f19aec 0%, rgba(229, 139, 232, 0.7) 40%, transparent 72%),
+    radial-gradient(85% 70% at 92% 92%, #e58be8 0%, rgba(229, 139, 232, 0.55) 45%, transparent 70%),
+    radial-gradient(80% 70% at 4% 96%, #b48bf0 0%, rgba(180, 139, 240, 0.5) 42%, transparent 70%),
+    linear-gradient(160deg, #3e8cf7 0%, #7c6bf2 38%, #a67dee 62%, #d98beb 84%, #e58be8 100%);
+  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.55;
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -36,13 +47,14 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
   color: var(--color-ink);
   margin: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;
   font-optical-sizing: auto;
+  font-variation-settings: 'SOFT' 0, 'WONK' 0;
 }
 
 p {
@@ -51,7 +63,8 @@ p {
 }
 
 a {
-  color: var(--color-accent-deep);
+  color: inherit;
+  text-decoration-color: var(--color-accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
@@ -68,8 +81,33 @@ textarea {
 }
 
 ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Slim sky scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(96% 0.008 290 / 0.9) oklch(20% 0.05 292);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(20% 0.05 292);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid oklch(20% 0.05 292);
+  border-radius: var(--radius-pill);
+  background: oklch(96% 0.008 290 / 0.9);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
 }
 
 :focus {
@@ -129,6 +167,21 @@ textarea {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+}
+
+/* soft clouds behind every page — static, no drift */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 17vmax at 12% 22%, rgba(255, 255, 255, 0.5), transparent 70%),
+    radial-gradient(52vmax 21vmax at 86% 80%, rgba(255, 255, 255, 0.4), transparent 70%),
+    radial-gradient(38vmax 15vmax at 62% 10%, rgba(255, 228, 250, 0.45), transparent 70%);
+  filter: blur(clamp(18px, 3vw, 42px));
+  opacity: 0.5;
 }
 
 .page-body {
@@ -193,8 +246,8 @@ textarea {
   width: 2.15rem;
   height: 2.15rem;
   border-radius: 50%;
-  background: var(--color-ink);
-  color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-signal);
   transition: transform var(--dur-short) var(--ease-out);
 }
 
@@ -209,9 +262,9 @@ textarea {
 
 .brand__word {
   font-family: var(--font-display);
-  font-size: 1.38rem;
-  font-weight: 700;
-  letter-spacing: -0.05em;
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 
@@ -401,10 +454,12 @@ textarea {
     gap: var(--space-xs);
     margin: 0;
     padding: 0.6rem;
-    border: 1.5px solid var(--color-ink);
+    border: 1px solid var(--color-rule-2);
     border-radius: var(--radius-l);
-    background: var(--color-surface);
-    box-shadow: 8px 8px 0 var(--color-signal);
+    background: color-mix(in oklch, var(--color-dusk) 94%, transparent);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(20px) saturate(1.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.35);
   }
 
   .site-nav.is-open ul {
@@ -425,7 +480,7 @@ textarea {
 
   .site-nav.is-open ul a::after {
     content: '↗';
-    color: var(--color-accent-deep);
+    color: var(--color-accent);
     font-size: 0.9rem;
   }
 
@@ -466,37 +521,10 @@ textarea {
 /* ── Footer · Ft5 statement ───────────────────────────────────────── */
 
 .site-foot {
-  position: relative;
-  overflow: clip;
   margin-top: var(--space-3xl);
-  border-top: 2px solid var(--color-accent);
-  background: var(--color-ink);
-  color: var(--color-on-ink);
-}
-
-/* Oversized outlined wordmark, printed off the bottom edge. */
-.site-foot::after {
-  content: 'OCAI';
-  position: absolute;
-  bottom: -0.34em;
-  left: 50%;
-  z-index: var(--z-base);
-  transform: translateX(-50%);
-  font-family: var(--font-display);
-  font-size: clamp(7rem, 22vw, 19rem);
-  font-weight: 700;
-  line-height: 0.75;
-  letter-spacing: 0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--color-accent) 26%, transparent);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.site-foot .shell {
-  position: relative;
-  z-index: var(--z-raised);
+  border-top: 1px solid var(--color-rule);
+  background: transparent;
+  color: var(--color-ink);
 }
 
 .foot-cta .eyebrow {
@@ -504,12 +532,13 @@ textarea {
 }
 
 .foot-cta .eyebrow__dot {
-  background: var(--color-accent);
-  box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-accent) 18%, transparent);
+  background: var(--color-signal);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--color-signal) 22%, transparent);
 }
 
 .foot-cta__accent {
-  color: var(--color-accent);
+  font-style: italic;
+  color: var(--color-signal);
 }
 
 .foot-cta {
@@ -525,8 +554,8 @@ textarea {
 .foot-cta__title {
   max-width: 15ch;
   margin-top: var(--space-md);
-  font-size: var(--text-2xl);
-  line-height: 0.98;
+  font-size: clamp(2.75rem, 2rem + 3.4vw, 4.75rem);
+  line-height: 0.94;
   color: var(--color-on-ink);
 }
 
@@ -537,24 +566,28 @@ textarea {
 }
 
 .site-foot .btn--primary {
-  border-color: var(--color-accent);
-  box-shadow: 4px 4px 0 var(--color-signal);
+  background: var(--color-signal);
+  border-color: var(--color-signal);
+  color: var(--color-dusk);
+  box-shadow: none;
 }
 
 .site-foot .btn--primary:hover {
-  border-color: var(--color-accent-bright);
-  box-shadow: 6px 6px 0 var(--color-accent);
+  background: color-mix(in oklch, var(--color-signal) 78%, white);
+  border-color: color-mix(in oklch, var(--color-signal) 78%, white);
+  color: var(--color-dusk);
+  box-shadow: none;
 }
 
 .site-foot .btn--quiet {
-  border-color: color-mix(in oklch, var(--color-on-ink) 34%, transparent);
+  border-color: color-mix(in oklch, var(--color-on-ink) 36%, transparent);
   color: var(--color-on-ink);
 }
 
 .site-foot .btn--quiet:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-ink);
+  background: var(--color-on-ink);
+  border-color: var(--color-on-ink);
+  color: var(--color-dusk);
 }
 
 .foot-grid {
@@ -570,15 +603,15 @@ textarea {
   gap: 0.2rem;
   font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.85;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
 }
 
 .foot-brand__word span {
   margin-top: 0.15em;
   font-size: 0.45em;
-  color: var(--color-accent);
+  color: var(--color-signal);
 }
 
 .foot-brand__note {

@@ -20,9 +20,11 @@
   height: calc(100dvh - 2rem);
   margin: 1rem 0 1rem 1rem;
   padding: var(--space-lg) var(--space-md);
-  border: 1px solid var(--color-ink);
+  border: 1px solid oklch(98% 0.008 290 / 0.22);
   border-radius: var(--radius-xl);
-  background: var(--color-ink);
+  background: oklch(26% 0.06 292 / 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: var(--color-on-ink);
   box-shadow: var(--shadow-md);
 }
@@ -40,7 +42,7 @@
 }
 
 .rail__wordmark span {
-  color: var(--color-accent);
+  color: var(--color-signal);
 }
 
 .rail__issue {
@@ -75,8 +77,8 @@
 }
 
 .rail__nav a[aria-current='page'] {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-surface);
+  color: var(--color-accent);
   font-weight: 600;
 }
 
@@ -106,7 +108,7 @@
 }
 
 .rail__exit:hover {
-  color: var(--color-accent);
+  color: var(--color-signal);
 }
 
 .rail__toggle {
@@ -132,7 +134,7 @@
 
 .admin-head__title {
   font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
-  line-height: 0.98;
+  line-height: 1.02;
 }
 
 .admin-head__actions {
@@ -162,16 +164,15 @@
 }
 
 .stat:hover {
-  border-color: var(--color-ink);
-  box-shadow: 6px 6px 0 color-mix(in oklch, var(--color-accent) 60%, transparent);
-  transform: translate(-1px, -1px);
+  border-color: var(--color-rule-2);
+  box-shadow: var(--shadow-sm);
 }
 
 .stat__value {
   font-family: var(--font-display);
   font-size: clamp(2rem, 1.5rem + 1.4vw, 2.75rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.01em;
   line-height: 1;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
@@ -249,7 +250,7 @@
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   transition: color var(--dur-short) var(--ease-out);
 }
 
@@ -274,14 +275,12 @@
   font-size: 1rem;
   line-height: 1;
   transition: background-color var(--dur-short) var(--ease-out),
-    color var(--dur-short) var(--ease-out),
-    transform var(--dur-short) var(--ease-out);
+    color var(--dur-short) var(--ease-out);
 }
 
 .admin-link:hover .admin-link__arrow {
   background: var(--color-accent);
   color: var(--color-accent-ink);
-  transform: translate(2px, -2px);
 }
 
 /* ── Data tables ──────────────────────────────────────────────────── */
@@ -325,7 +324,7 @@
 }
 
 .table tbody tr:hover {
-  background: color-mix(in oklch, var(--color-accent) 12%, var(--color-surface));
+  background: color-mix(in oklch, var(--color-accent) 5%, var(--color-surface));
 }
 
 .table small {

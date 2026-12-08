@@ -17,7 +17,7 @@
   letter-spacing: -0.01em;
   color: var(--color-ink);
   background: transparent;
-  border: 1.5px solid var(--color-ink-2);
+  border: 1px solid var(--color-ink-2);
   border-radius: var(--radius-xs);
   cursor: pointer;
   text-decoration: none;
@@ -32,7 +32,7 @@
 .btn:hover {
   background: var(--color-ink);
   border-color: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-dusk);
   transform: translateY(-1px);
 }
 
@@ -42,26 +42,22 @@
 
 .btn--primary {
   background: var(--color-accent);
-  border-color: var(--color-ink);
+  border-color: var(--color-accent);
   color: var(--color-accent-ink);
-  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
 .btn--primary:hover {
-  background: var(--color-accent-bright);
-  border-color: var(--color-ink);
+  background: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
   color: var(--color-accent-ink);
-  box-shadow: 6px 6px 0 var(--color-signal);
-  transform: translate(-1px, -1px);
 }
 
 .btn--primary:active {
-  box-shadow: 2px 2px 0 var(--color-ink);
-  transform: translate(2px, 2px);
+  transform: translateY(1px);
 }
 
 .btn--primary:focus-visible {
-  outline-color: var(--color-ink);
+  outline-color: var(--color-accent-deep);
 }
 
 .btn--quiet {
@@ -72,7 +68,7 @@
 .btn--quiet:hover {
   background: var(--color-ink);
   border-color: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-dusk);
 }
 
 .btn--ghost {
@@ -526,7 +522,7 @@ dialog.dialog:focus-visible {
 
 .dialog__close:hover {
   background: var(--color-ink);
-  color: var(--color-paper);
+  color: var(--color-dusk);
 }
 
 /* Definition ledger inside dialogs */

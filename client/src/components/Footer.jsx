@@ -29,7 +29,7 @@ export default function Footer() {
         <div className="foot-grid">
           <div className="foot-brand">
             <p className="foot-brand__word">
-              OCAI <span aria-hidden="true">✳</span>
+              OCAI <span aria-hidden="true">·</span>
             </p>
             <p className="foot-brand__note">
               Honours, set with care. A fictional awards programme for demonstration.

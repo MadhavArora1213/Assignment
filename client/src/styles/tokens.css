@@ -1,65 +1,64 @@
 /* ──────────────────────────────────────────────────────────────────────
-   OCAI Awards 2026 · design tokens
-   Hallmark · redesign · genre: editorial · macrostructure: Poster + Index
-   theme: Acid Riso — warm newsprint paper, warm near-black ink, acid
-   chartreuse (constructed oklch(88% 0.21 122)) and a tomato signal.
-   No blue, no violet: every neutral is warmed to hue 70–91.
-   enrichment: hand-built SVG award seal · nav: N5 floating pill ·
-   footer: Ft5 statement · motion: rise · seal-spin · hard-shadow lift
-   contrast: verified · slop: pass · tokens: locked · mobile: 320–1440
+   OCAI Awards · design tokens — "The Best of the Web" dusk-sky theme.
+   Same palette as the hero: electric blue → lilac → candy pink, white
+   ink on a deep dusk gradient, glass surfaces, candy-pink accents and
+   trophy-gold signal marks. Every hue sits in the 250–340 range.
    ────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* Surfaces — warm newsprint. Never #fff. */
-  --color-paper: oklch(96.8% 0.014 91);
-  --color-paper-2: oklch(93.6% 0.018 91);
-  --color-paper-3: oklch(89.8% 0.02 91);
-  --color-surface: oklch(98.8% 0.008 91);
-  --color-ink-paper: oklch(14% 0.01 70);
+  /* Surfaces — white glass over the vivid sky. */
+  --color-paper: oklch(98% 0.008 290 / 0.07);
+  --color-paper-2: oklch(98% 0.008 290 / 0.12);
+  --color-paper-3: oklch(98% 0.01 290 / 0.2);
+  --color-surface: oklch(98% 0.008 290 / 0.1);
+  --color-ink-paper: oklch(98.5% 0.005 290);
 
-  /* Ink — warm near-black, never #000. */
-  --color-ink: oklch(17.5% 0.012 70);
-  --color-ink-2: oklch(29% 0.012 70);
-  --color-neutral: oklch(42% 0.012 70);
-  --color-muted: oklch(47% 0.012 70);
+  /* Dusk — solid deep indigo. Text/fills on white or glass surfaces. */
+  --color-dusk: oklch(25% 0.07 292);
 
-  /* Rules — hairlines */
-  --color-rule: oklch(87% 0.01 90);
-  --color-rule-2: oklch(77% 0.012 90);
-  /* Control outlines — 3.38:1 against the surface, so fields read as fields. */
-  --color-control-border: oklch(63% 0.012 80);
+  /* Ink — white on the dusk sky. */
+  --color-ink: #ffffff;
+  --color-ink-2: oklch(98% 0.006 290 / 0.92);
+  --color-neutral: oklch(97% 0.008 290 / 0.8);
+  --color-muted: oklch(96% 0.01 290 / 0.72);
 
-  /* Accent — acid chartreuse. Interface moments only, under 12% of view. */
-  --color-accent: oklch(88% 0.21 122);
-  --color-accent-deep: oklch(48% 0.15 126); /* 5.68:1 on paper — text-safe */
-  --color-accent-ink: oklch(17.5% 0.012 70); /* ink on lime — 13.76:1 */
-  --color-accent-wash: oklch(94% 0.055 122);
-  --color-accent-soft: oklch(85% 0.12 122);
-  --color-accent-bright: oklch(92% 0.23 122);
+  /* Rules — white hairlines on glass */
+  --color-rule: oklch(98% 0.008 290 / 0.16);
+  --color-rule-2: oklch(98% 0.008 290 / 0.28);
+  /* Control outlines — readable on the sky */
+  --color-control-border: oklch(98% 0.008 290 / 0.4);
 
-  /* Signal — tomato. Decorative offsets, stamps, tiny marks. */
-  --color-signal: oklch(58% 0.21 32);
+  /* Accent — candy pink, the hero cloud colour. Interactive on the sky. */
+  --color-accent: oklch(73% 0.12 330);
+  --color-accent-deep: oklch(58% 0.19 330);
+  --color-accent-bright: oklch(85% 0.08 330);
+  --color-accent-ink: oklch(22% 0.09 295); /* deep indigo on pink */
+  --color-accent-wash: oklch(73% 0.12 330 / 0.16);
+  --color-accent-soft: oklch(73% 0.12 330 / 0.28);
+
+  /* Signal — trophy gold. Rules, stars, folio marks, the seal ring. */
+  --color-signal: oklch(84% 0.09 95);
 
   /* Focus + status (always paired with a glyph + word, never colour alone) */
-  --color-focus: oklch(48% 0.15 126);
-  --color-success: oklch(44% 0.12 152);
-  --color-success-wash: oklch(95.5% 0.035 152);
-  --color-error: oklch(45% 0.19 27);
-  --color-error-wash: oklch(96% 0.028 27);
-  --color-pending: oklch(44% 0.11 75);
-  --color-pending-wash: oklch(94.5% 0.045 85);
+  --color-focus: oklch(80% 0.1 330);
+  --color-success: oklch(78% 0.13 155);
+  --color-success-wash: oklch(78% 0.13 155 / 0.16);
+  --color-error: oklch(74% 0.14 25);
+  --color-error-wash: oklch(74% 0.14 25 / 0.15);
+  --color-pending: oklch(82% 0.1 85);
+  --color-pending-wash: oklch(82% 0.1 85 / 0.14);
 
-  /* Text on ink */
-  --color-on-ink: oklch(95% 0.012 91);
-  --color-on-ink-muted: oklch(74% 0.015 90);
+  /* Text on ink (deep-indigo statement blocks, e.g. the footer) */
+  --color-on-ink: oklch(97% 0.008 290);
+  --color-on-ink-muted: oklch(94% 0.012 290 / 0.66);
 
   /* Overlays + toast surfaces */
-  --color-backdrop: oklch(17.5% 0.012 70 / 0.6);
-  --color-toast-surface: var(--color-surface);
-  --color-scrim: oklch(17.5% 0.012 70 / 0.14);
+  --color-backdrop: oklch(18% 0.05 292 / 0.62);
+  --color-toast-surface: oklch(34% 0.06 292 / 0.96);
+  --color-scrim: oklch(15% 0.04 292 / 0.22);
 
   /* Type ---------------------------------------------------------------- */
-  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Fraunces', 'Georgia', 'Times New Roman', serif;
   --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'Consolas', monospace;
 
@@ -71,7 +70,7 @@
   --text-xl: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
   --text-2xl: clamp(2.4rem, 1.6rem + 3vw, 4rem);
   --text-display: clamp(3.25rem, 2rem + 5vw, 6rem);
-  --text-hero: clamp(3.5rem, 1.8rem + 7vw, 8.5rem);
+  --text-hero: clamp(3.4rem, 1.7rem + 6.6vw, 8rem);
 
   /* Space — 4pt scale, named by role */
   --space-3xs: 0.125rem;
@@ -92,12 +91,12 @@
   --measure: 62ch;
   --control-height: 48px;
 
-  /* Radii */
-  --radius-xs: 0.35rem;
-  --radius-s: 0.625rem;
-  --radius-m: 0.875rem;
-  --radius-l: 1.4rem;
-  --radius-xl: 1.9rem;
+  /* Radii — print is sharp */
+  --radius-xs: 0.2rem;
+  --radius-s: 0.35rem;
+  --radius-m: 0.55rem;
+  --radius-l: 1rem;
+  --radius-xl: 1.6rem;
   --radius-pill: 999px;
 
   /* Hairline */
@@ -110,14 +109,14 @@
   --dur-short: 280ms;
   --dur-long: 700ms;
 
-  /* Depth — warm, plus one hard riso offset for the seal. */
-  --shadow-xs: 0 1px 2px oklch(17.5% 0.012 70 / 0.06);
-  --shadow-sm: 0 2px 8px oklch(17.5% 0.012 70 / 0.06),
-    0 14px 32px -18px oklch(17.5% 0.012 70 / 0.18);
-  --shadow-md: 0 4px 14px oklch(17.5% 0.012 70 / 0.07),
-    0 28px 64px -32px oklch(17.5% 0.012 70 / 0.24);
-  --shadow-lg: 0 32px 96px -40px oklch(17.5% 0.012 70 / 0.34);
-  --shadow-accent: 12px 12px 0 var(--color-signal);
+  /* Depth — soft indigo glow only. No hard offsets. */
+  --shadow-xs: 0 1px 2px oklch(10% 0.03 292 / 0.2);
+  --shadow-sm: 0 2px 10px oklch(10% 0.03 292 / 0.18),
+    0 16px 36px -22px oklch(10% 0.03 292 / 0.5);
+  --shadow-md: 0 4px 16px oklch(10% 0.03 292 / 0.2),
+    0 32px 72px -36px oklch(10% 0.03 292 / 0.6);
+  --shadow-lg: 0 40px 110px -48px oklch(8% 0.03 292 / 0.7);
+  --shadow-accent: 0 18px 40px -20px oklch(40% 0.12 330 / 0.55);
 
   /* Z — six named levels */
   --z-base: 1;
